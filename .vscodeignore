@@ -4,5 +4,6 @@
 !README.md
 !docs/**
 !LICENSE
+!CHANGELOG.md
 !media/icon.png
 dist/**/*.map

@@ -25,8 +25,16 @@ Requires Node ≥ 20.
 npm install
 npm run build     # extension (esbuild) + webview (vite) + companion APK (android/build.sh: JDK 17 + Android SDK build-tools, no Gradle)
 npm test          # vitest: unit + proxy integration tests
-npm run package   # → devproxy-0.1.0.vsix
+npm run package   # → http-devkit-<version>.vsix
 ```
+
+### Publishing
+Bump `version` in `package.json` and add an entry to `CHANGELOG.md` first: a registry refuses a version it already has.
+```sh
+OVSX_PAT=<token> npm run publish:ovsx   # build + publish to Open VSX (Cursor, VSCodium, Windsurf…)
+VSCE_PAT=<token> npm run publish:vsce   # publish the same .vsix to the VS Code Marketplace
+```
+`npm run publish:all` runs both. Open VSX tokens come from open-vsx.org → Settings → Access Tokens. Marketplace tokens are Azure DevOps PATs with the *Marketplace → Manage* scope.
 Press F5 in VS Code/Cursor to launch an Extension Development Host.
 
 Layout: `src/proxy` (mockttp proxy, rules, breakpoints, store, replay), `src/adb` (adb CLI wrapper), `src/Controller.ts` (glue + webview messaging), `src/shared` (types shared with the UI), `webview/` (React UI).

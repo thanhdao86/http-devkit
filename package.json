@@ -1,11 +1,43 @@
 {
   "name": "http-devkit",
-  "displayName": "HTTP DevKit \u2013 Android HTTP Interceptor",
-  "description": "Intercept, inspect and modify HTTP(S) traffic from Android devices via ADB, inside VS Code / Cursor.",
-  "version": "0.2.0",
+  "displayName": "HTTP DevKit – Android HTTP Interceptor",
+  "description": "HTTP DevKit: intercept, inspect and modify HTTP(S) traffic from Android devices via ADB, inside VS Code / Cursor.",
+  "version": "1.0.3",
   "publisher": "devproxy",
   "license": "MIT",
   "icon": "media/icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/thanhdao86/http-devkit.git"
+  },
+  "homepage": "https://github.com/thanhdao86/http-devkit#readme",
+  "bugs": {
+    "url": "https://github.com/thanhdao86/http-devkit/issues"
+  },
+  "keywords": [
+    "http devkit",
+    "httpdevkit",
+    "http-devkit",
+    "devkit",
+    "http",
+    "https",
+    "android",
+    "adb",
+    "proxy",
+    "interceptor",
+    "http interceptor",
+    "http proxy",
+    "mitm",
+    "network",
+    "network inspector",
+    "debugging",
+    "mock",
+    "har",
+    "flutter",
+    "charles",
+    "fiddler",
+    "proxyman"
+  ],
   "engines": {
     "vscode": "^1.90.0"
   },
@@ -122,7 +154,10 @@
     "watch:ext": "npm run build:ext -- --watch",
     "typecheck": "tsc --noEmit -p . && tsc --noEmit -p webview",
     "test": "vitest run",
-    "package": "npm run build:ext:prod && npm run build:web && npm run build:apk && rm -f dist/extension.js.map && vsce package --no-dependencies --allow-missing-repository",
+    "package": "npm run build:ext:prod && npm run build:web && npm run build:apk && rm -f dist/extension.js.map && vsce package --no-dependencies",
+    "publish:ovsx": "npm run package && ovsx publish http-devkit-$npm_package_version.vsix",
+    "publish:vsce": "vsce publish --no-dependencies --packagePath http-devkit-$npm_package_version.vsix",
+    "publish:all": "npm run publish:ovsx && npm run publish:vsce",
     "build:ext:prod": "esbuild src/extension.ts --bundle --platform=node --target=node20 --format=cjs --external:vscode --outfile=dist/extension.js --minify --keep-names",
     "build:apk": "bash android/build.sh && mkdir -p dist/android && cp android/build/devproxy-vpn.apk dist/android/"
   },
@@ -138,6 +173,7 @@
     "@vitejs/plugin-react": "^6.3.1",
     "@vscode/vsce": "^4.1.1",
     "esbuild": "^0.28.2",
+    "ovsx": "^0.9.4",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "typescript": "^7.1.2",
