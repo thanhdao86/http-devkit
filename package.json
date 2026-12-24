@@ -1,0 +1,147 @@
+{
+  "name": "http-devkit",
+  "displayName": "HTTP DevKit \u2013 Android HTTP Interceptor",
+  "description": "Intercept, inspect and modify HTTP(S) traffic from Android devices via ADB, inside VS Code / Cursor.",
+  "version": "0.2.0",
+  "publisher": "devproxy",
+  "license": "MIT",
+  "icon": "media/icon.png",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Debuggers",
+    "Other"
+  ],
+  "main": "./dist/extension.js",
+  "activationEvents": [
+    "onUri"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "devproxy.open",
+        "title": "HTTP DevKit: Open Traffic Panel"
+      },
+      {
+        "command": "devproxy.launchChrome",
+        "title": "HTTP DevKit: Launch Chrome Through Proxy"
+      },
+      {
+        "command": "devproxy.connectDevice",
+        "title": "HTTP DevKit: Connect Device…"
+      },
+      {
+        "command": "devproxy.start",
+        "title": "HTTP DevKit: Start Proxy"
+      },
+      {
+        "command": "devproxy.stop",
+        "title": "HTTP DevKit: Stop Proxy"
+      },
+      {
+        "command": "devproxy.exportCa",
+        "title": "HTTP DevKit: Export CA Certificate"
+      },
+      {
+        "command": "devproxy.clearAllDeviceProxies",
+        "title": "HTTP DevKit: Clear Proxy Setting on All Devices"
+      },
+      {
+        "command": "devproxy.toggleScreen",
+        "title": "HTTP DevKit: Show/Hide Device Screen"
+      }
+    ],
+    "configuration": {
+      "title": "HTTP DevKit",
+      "properties": {
+        "devproxy.port": {
+          "type": "number",
+          "default": 8000,
+          "description": "Proxy port (also used on the device via adb reverse)."
+        },
+        "devproxy.autoSystemCa": {
+          "type": "boolean",
+          "default": true,
+          "description": "On Connect, install the HTTP DevKit CA as a system CA when the device can be rooted (emulators, rooted devices). Lasts until reboot; it is installed again on the next Connect."
+        },
+        "devproxy.chromePath": {
+          "type": "string",
+          "default": "",
+          "description": "Chrome/Chromium/Edge/Brave executable for 'Launch Chrome'. Empty = auto-detect."
+        },
+        "devproxy.chromeProfileDir": {
+          "type": "string",
+          "default": "",
+          "description": "Profile folder of the launched Chrome (logins and cookies persist there). Empty = extension storage."
+        },
+        "devproxy.adbPath": {
+          "type": "string",
+          "default": "",
+          "description": "Path to adb. Empty = auto-detect (ANDROID_HOME / PATH)."
+        },
+        "devproxy.maxExchanges": {
+          "type": "number",
+          "default": 5000,
+          "description": "Max number of exchanges kept in memory (oldest are dropped)."
+        },
+        "devproxy.breakpointTimeoutSec": {
+          "type": "number",
+          "default": 300,
+          "description": "Paused requests auto-resume unchanged after this many seconds."
+        },
+        "devproxy.ignoreUpstreamCertErrors": {
+          "type": "boolean",
+          "default": false,
+          "description": "Accept invalid/self-signed TLS certificates from upstream servers (e.g. local dev backends). Applied on next proxy start."
+        },
+        "devproxy.autoPassthroughUntrustedHosts": {
+          "type": "boolean",
+          "default": false,
+          "description": "Automatically stop decrypting hosts whose TLS handshake is rejected (the app does not trust the DevProxy CA). Off by default: it would also hide your own app's traffic until the CA is trusted."
+        },
+        "devproxy.screenMaxSize": {
+          "type": "number",
+          "default": 1280,
+          "description": "Longest side (px) of the mirrored device screen video. Lower = less CPU/bandwidth."
+        }
+      }
+    },
+    "keybindings": [
+      {
+        "command": "devproxy.toggleScreen",
+        "key": "ctrl+alt+s",
+        "mac": "cmd+alt+s"
+      }
+    ]
+  },
+  "scripts": {
+    "build:ext": "esbuild src/extension.ts --bundle --platform=node --target=node20 --format=cjs --external:vscode --outfile=dist/extension.js --sourcemap",
+    "build:web": "vite build --config webview/vite.config.ts",
+    "build": "npm run build:ext && npm run build:web && npm run build:apk",
+    "watch:ext": "npm run build:ext -- --watch",
+    "typecheck": "tsc --noEmit -p . && tsc --noEmit -p webview",
+    "test": "vitest run",
+    "package": "npm run build:ext:prod && npm run build:web && npm run build:apk && rm -f dist/extension.js.map && vsce package --no-dependencies --allow-missing-repository",
+    "build:ext:prod": "esbuild src/extension.ts --bundle --platform=node --target=node20 --format=cjs --external:vscode --outfile=dist/extension.js --minify --keep-names",
+    "build:apk": "bash android/build.sh && mkdir -p dist/android && cp android/build/devproxy-vpn.apk dist/android/"
+  },
+  "dependencies": {
+    "mockttp": "^4.7.0",
+    "undici": "^8.14.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@types/vscode": "^1.90.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "@vscode/vsce": "^4.1.1",
+    "esbuild": "^0.28.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5",
+    "vitest": "^5.1.2"
+  }
+}

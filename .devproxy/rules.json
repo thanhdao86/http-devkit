@@ -1,0 +1,31 @@
+{
+  "rules": [
+    {
+      "id": "r4bqbxhqgkjn",
+      "name": "Mock POST gw.veep.me/be-anywhere/customer/calculate_fare",
+      "enabled": false,
+      "matcher": {
+        "method": "POST",
+        "urlPattern": "gw.veep.me/be-anywhere/customer/calculate_fare"
+      },
+      "actions": [
+        {
+          "type": "rewriteUrl",
+          "find": "https://gw.veep.me/be-anywhere/customer/calculate_fare",
+          "replace": "http://127.0.0.1:8081/customer/calculate_fare"
+        }
+      ]
+    }
+  ],
+  "breakpoints": [
+    {
+      "id": "ekkyq8avzmyr",
+      "enabled": false,
+      "matcher": {
+        "urlPattern": "connectivitycheck.gstatic.com/generate_204"
+      },
+      "onRequest": true,
+      "onResponse": true
+    }
+  ]
+}

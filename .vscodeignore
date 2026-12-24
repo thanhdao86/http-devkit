@@ -1,0 +1,8 @@
+**
+!dist/**
+!package.json
+!README.md
+!docs/**
+!LICENSE
+!media/icon.png
+dist/**/*.map

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <rect width="128" height="128" rx="28" fill="#1e293b"/>
+  <path d="M18 64h92" stroke="#94a3b8" stroke-width="8" stroke-linecap="round" stroke-dasharray="1 16"/>
+  <path d="M96 50l14 14-14 14" fill="none" stroke="#e2e8f0" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="52" cy="64" r="20" fill="#ef4444"/>
+  <rect x="44" y="55" width="5" height="18" rx="2" fill="#fff"/>
+  <rect x="55" y="55" width="5" height="18" rx="2" fill="#fff"/>
+  <text x="64" y="112" text-anchor="middle" font-family="Menlo, monospace" font-weight="700" font-size="17" fill="#38bdf8">HTTP</text>
+</svg>
